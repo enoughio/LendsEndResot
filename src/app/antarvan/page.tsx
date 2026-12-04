@@ -6,12 +6,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Antarvan — An Ashtanga Yoga Retreat | 11–13 December 2026",
+  title: "Antarvan — An Ashtanga Yoga Retreat | 18-20 December 2026",
   description:
-    "A three-day Ashtanga Yoga retreat through Patanjali's eight limbs at Sumiran Forest, near Bhopal. Facilitated by Alifia, founder of Aadhara Yoga. 11–13 December 2026.",
+    "A three-day Ashtanga Yoga retreat through Patanjali's eight limbs at Sumiran Forest, near Bhopal. Facilitated by Alifia, founder of Aadhara Yoga. 18-20 December 2026.",
   openGraph: {
     title: "Antarvan — An Ashtanga Yoga Retreat",
-    description: "Eight limbs. One forest. Return to yourself. 11–13 December 2026, Sumiran Forest, near Bhopal.",
+    description: "Eight limbs. One forest. Return to yourself. 18-20 December 2026, Sumiran Forest, near Bhopal.",
     images: ["/events/antarvan/hero.jpeg"],
   },
 };
@@ -54,7 +54,7 @@ const EXPERIENCES = [
 type Slot = { t: string; s: string; tag?: string };
 const DAYS: { day: string; date: string; theme: string; slots: Slot[] }[] = [
   {
-    day: "Day 1", date: "Fri, 11 Dec", theme: "Arrive and settle",
+    day: "Day 1", date: "Fri, 18 Dec", theme: "Arrive and settle",
     slots: [
       { t: "10:00 AM", s: "Pick-up from Bhopal" },
       { t: "12:00 PM", s: "Arrival and check-in" },
@@ -71,7 +71,7 @@ const DAYS: { day: string; date: string; theme: string; slots: Slot[] }[] = [
     ],
   },
   {
-    day: "Day 2", date: "Sat, 12 Dec", theme: "Go inward",
+    day: "Day 2", date: "Sat, 19 Dec", theme: "Go inward",
     slots: [
       { t: "6:00 AM", s: "Fall-in with Om chanting", tag: "Niyama" },
       { t: "6:30 AM", s: "Forest breathing and yoga", tag: "Pranayama · Asana" },
@@ -93,7 +93,7 @@ const DAYS: { day: string; date: string; theme: string; slots: Slot[] }[] = [
     ],
   },
   {
-    day: "Day 3", date: "Sun, 13 Dec", theme: "Stillness",
+    day: "Day 3", date: "Sun, 20 Dec", theme: "Stillness",
     slots: [
       { t: "6:00 AM", s: "Fall-in with Om chanting", tag: "Niyama" },
       { t: "6:30 AM", s: "Couple’s yoga", tag: "Asana" },
@@ -255,7 +255,7 @@ export default function AntarvanPage() {
         <div className="veil" aria-hidden="true" />
         <div className="wrap hero-top">
           <span>An Ashtanga Yoga Retreat</span>
-          <span>11–13 Dec 2026</span>
+          <span>18-20 Dec 2026</span>
         </div>
         <div className="wrap hero-mid">
           <h1 id="av-title">Antarvan</h1>
@@ -263,7 +263,7 @@ export default function AntarvanPage() {
             <span className="deva" lang="hi">अंतर्वन</span> · the forest within
           </p>
           <p className="tagline">Eight limbs. One forest. Return to yourself.</p>
-          <a className="btn" href="#book">Reserve your place</a>
+          <a className="btn" href="/antarvan/registration">Reserve your place</a>
         </div>
         <div className="wrap hero-foot">
           <div>
@@ -433,14 +433,14 @@ export default function AntarvanPage() {
           <div className="cta">
             <div>
               <h2>Reserve your place</h2>
-              <p>11–13 December 2026 · Seats are limited</p>
+              <p>18-20 December 2026 · Seats are limited</p>
             </div>
             <div className="phones">
               <div className="label">Call or WhatsApp</div>
               {PHONES.map((p) => (
                 <div key={p.tel}>
                   <a href={`tel:${p.tel}`}>{p.display}</a>{" "}
-                  <span>(<a href={`https://wa.me/${p.wa}?text=${encodeURIComponent("Hi, I'd like to book the Antarvan retreat (11–13 Dec).")}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>)</span>
+                  <span>(<a href={`https://wa.me/${p.wa}?text=${encodeURIComponent("Hi, I'd like to book the Antarvan retreat (18-20 Dec).")}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>)</span>
                 </div>
               ))}
             </div>

@@ -1,3 +1,5 @@
+export { landsEndImage } from "@/lib/lands-end-image";
+
 export type VisitId = "half" | "full" | "overnight";
 
 export type ExperienceDef = {
@@ -165,10 +167,6 @@ export const initialBookingState: BookingState = {
   phone: "",
   note: "",
 };
-
-export function landsEndImage(key: string) {
-  return `/lands-end/${key}.jpg`;
-}
 
 export function inr(n: number) {
   return "₹" + n.toLocaleString("en-IN");

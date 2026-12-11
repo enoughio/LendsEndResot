@@ -1,96 +1,39 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { landsEndImage } from "@/components/booking/experience-data";
+import { landsEndImage } from "@/lib/lands-end-image";
+import { LandsEndHeader } from "@/components/landing/lands-end-header";
+import { LandsEndHeroImage } from "@/components/landing/lands-end-hero-image";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
 
-const HERO_REMOTE = "https://landsend.storyretreat.in/mobileHero.jpeg";
+const HALF = "(min-width: 768px) 560px, 100vw";
+const QUARTER = "(min-width: 768px) 270px, 50vw";
+const ROOM = "(min-width: 1024px) 270px, (min-width: 640px) 50vw, 128px";
 
-function MenuIcon({ open }: { open: boolean }) {
-  if (open) {
-    return (
-      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    );
-  }
+function Photo({
+  name,
+  alt,
+  frameClassName,
+  sizes,
+}: {
+  name: string;
+  alt: string;
+  frameClassName: string;
+  sizes: string;
+}) {
   return (
-    <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
+    <div className={`relative overflow-hidden ${frameClassName}`}>
+      <Image src={landsEndImage(name)} alt={alt} fill sizes={sizes} className="object-cover" />
+    </div>
   );
 }
 
 export default function LandsEndLanding() {
-  const menuRef = useRef<HTMLDetailsElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [heroSrc, setHeroSrc] = useState(HERO_REMOTE);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = "smooth";
-    return () => {
-      root.style.scrollBehavior = previous;
-    };
-  }, []);
-
-  const closeMenu = () => {
-    if (menuRef.current) menuRef.current.open = false;
-    setMenuOpen(false);
-  };
-
   return (
     <div className={leSiteClassName}>
-      <header className="sticky top-0 z-40 bg-forest text-cream shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <a href="#top" className="flex flex-col leading-none text-cream no-underline">
-            <span className="font-display text-2xl font-semibold sm:text-3xl">Land&apos;s End</span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">The Last Resort</span>
-          </a>
-          <nav aria-label="Main" className="hidden items-center gap-6 text-sm lg:flex">
-            <a href="#visit" className="text-cream no-underline hover:text-gold">Visit</a>
-            <a href="#experiences" className="text-cream no-underline hover:text-gold">Experiences</a>
-            <a href="#stay" className="text-cream no-underline hover:text-gold">Stay</a>
-            <a href="#schools" className="text-cream no-underline hover:text-gold">Schools</a>
-            <a href="#events" className="text-cream no-underline hover:text-gold">Events</a>
-            <a href="#contact" className="text-cream no-underline hover:text-gold">Contact</a>
-          </nav>
-          <div className="flex items-center gap-2">
-            <Link href="/booking" className="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-4 text-sm font-semibold text-forest no-underline hover:bg-wheat sm:px-6">
-              Book<span className="hidden sm:inline">&nbsp;an experience</span>
-            </Link>
-            <details
-              ref={menuRef}
-              className="group relative lg:hidden"
-              onToggle={(event) => setMenuOpen(event.currentTarget.open)}
-            >
-              <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-cream/30 [&::-webkit-details-marker]:hidden" aria-label="Menu">
-                <MenuIcon open={menuOpen} />
-              </summary>
-              <nav aria-label="Mobile" className="absolute right-0 top-14 flex w-56 flex-col rounded-xl bg-forest p-2 shadow-xl ring-1 ring-cream/15">
-                <a href="#visit" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Visit</a>
-                <a href="#experiences" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Experiences</a>
-                <a href="#stay" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Stay</a>
-                <a href="#schools" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Schools</a>
-                <a href="#events" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Events</a>
-                <a href="#contact" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Contact</a>
-              </nav>
-            </details>
-          </div>
-        </div>
-      </header>
+      <LandsEndHeader />
 
       <section id="top" className="relative flex min-h-[75svh] items-end text-cream md:min-h-[680px]">
-        <img
-          src={heroSrc}
-          alt="Sumiran Forest at Land's End"
-          className="absolute inset-0 size-full object-cover"
-          onError={() => {
-            if (heroSrc !== landsEndImage("kayak")) setHeroSrc(landsEndImage("kayak"));
-          }}
-        />
+        <LandsEndHeroImage />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14261d]/85 via-[#14261d]/45 to-[#14261d]/20" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-28 sm:px-8 md:pb-22">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold sm:text-xs">Inside Sumiran Forest, near Bilkisganj · About an hour from Bhopal</p>
@@ -119,7 +62,7 @@ export default function LandsEndLanding() {
           <p className="mt-6">Land&apos;s End, The Last Resort sits inside Sumiran Forest. Days here begin early, with silence and a walk under the trees. Meals are vegetarian, grown close by and served at fixed times. The rest of the day belongs to the lake, the farm, the grove, a book or a conversation.</p>
           <p className="mt-4">We welcome families, friends, schools, teams and anyone who needs to slow down for a while. Come for Nature. Stay for your Soul.</p>
         </div>
-        <img src={landsEndImage("stone")} alt="A circle of stones in a forest clearing at Sumiran" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <Photo name="stone" alt="A circle of stones in a forest clearing at Sumiran" frameClassName="aspect-[4/3] w-full rounded-lg" sizes={HALF} />
       </section>
 
       <section id="events" className="scroll-mt-20 bg-forest text-cream">
@@ -128,7 +71,7 @@ export default function LandsEndLanding() {
           <h2 className="m-0 max-w-3xl font-display text-4xl font-medium leading-[1.08] md:text-5xl">December under a clear forest sky</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-7">
             <article className="flex flex-col overflow-hidden rounded-lg bg-cream text-forest">
-              <img src={landsEndImage("telescope")} alt="A telescope set up on the lawn at dusk" className="aspect-video w-full object-cover" />
+              <Photo name="telescope" alt="A telescope set up on the lawn at dusk" frameClassName="aspect-video w-full" sizes={HALF} />
               <div className="flex grow flex-col gap-2.5 p-6 sm:p-7">
                 <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-bark">13 to 14 December · Overnight</p>
                 <h3 className="m-0 font-display text-3xl font-medium leading-tight">Geminid Meteor Shower Night</h3>
@@ -138,7 +81,7 @@ export default function LandsEndLanding() {
               </div>
             </article>
             <article className="flex flex-col overflow-hidden rounded-lg bg-cream text-forest">
-              <img src={landsEndImage("bonfire")} alt="Guests sharing a meal around a fire pit in the evening" className="aspect-video w-full object-cover" />
+              <Photo name="bonfire" alt="Guests sharing a meal around a fire pit in the evening" frameClassName="aspect-video w-full" sizes={HALF} />
               <div className="flex grow flex-col gap-2.5 p-6 sm:p-7">
                 <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-bark">Sundays · 13 December and 10 January</p>
                 <h3 className="m-0 font-display text-3xl font-medium leading-tight">The Forest Table</h3>
@@ -186,14 +129,14 @@ export default function LandsEndLanding() {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-bark">Experiences</p>
           <h2 className="m-0 max-w-3xl font-display text-4xl font-medium leading-[1.08] md:text-5xl">Slow days, with a little adventure</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-7">
-            <div><img src={landsEndImage("kayak")} alt="Kayaking on the lake" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Kayaking</h3><p className="m-0 text-sm">Paddle out on the 60-acre lake, with a guide close by.</p></div>
-            <div><img src={landsEndImage("zipline")} alt="A guest on the zipline above the trees" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Zipline</h3><p className="m-0 text-sm">A ride through the canopy, harnessed and supervised.</p></div>
-            <div><img src={landsEndImage("archery")} alt="A guest drawing a bow at the archery range" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Archery</h3><p className="m-0 text-sm">Learn to stand, breathe and release on an open meadow.</p></div>
-            <div><img src={landsEndImage("target")} alt="An instructor guiding a guest at target shooting" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Target shooting</h3><p className="m-0 text-sm">Air rifles, a trained instructor and a lesson in focus.</p></div>
-            <div><img src={landsEndImage("pond")} alt="A pond surrounded by forest plants" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Forest walk</h3><p className="m-0 text-sm">Every morning, after a little silence.</p></div>
-            <div><img src={landsEndImage("yoga")} alt="Guests doing yoga on mats on the lawn at sunrise" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Yoga and meditation</h3><p className="m-0 text-sm">Morning practice on the lawn as the forest wakes up.</p></div>
-            <div><img src={landsEndImage("farm")} alt="Green crops on the organic farm at the forest edge" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Organic farm</h3><p className="m-0 text-sm">See where your lunch comes from, and lend a hand.</p></div>
-            <div><img src={landsEndImage("telescope")} alt="A telescope pointed at the evening sky" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Stargazing and bonfires</h3><p className="m-0 text-sm">Dark skies, a telescope, and stories around the fire.</p></div>
+            <div><Photo name="kayak" alt="Kayaking on the lake" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Kayaking</h3><p className="m-0 text-sm">Paddle out on the 60-acre lake, with a guide close by.</p></div>
+            <div><Photo name="zipline" alt="A guest on the zipline above the trees" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Zipline</h3><p className="m-0 text-sm">A ride through the canopy, harnessed and supervised.</p></div>
+            <div><Photo name="archery" alt="A guest drawing a bow at the archery range" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Archery</h3><p className="m-0 text-sm">Learn to stand, breathe and release on an open meadow.</p></div>
+            <div><Photo name="target" alt="An instructor guiding a guest at target shooting" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Target shooting</h3><p className="m-0 text-sm">Air rifles, a trained instructor and a lesson in focus.</p></div>
+            <div><Photo name="pond" alt="A pond surrounded by forest plants" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Forest walk</h3><p className="m-0 text-sm">Every morning, after a little silence.</p></div>
+            <div><Photo name="yoga" alt="Guests doing yoga on mats on the lawn at sunrise" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Yoga and meditation</h3><p className="m-0 text-sm">Morning practice on the lawn as the forest wakes up.</p></div>
+            <div><Photo name="farm" alt="Green crops on the organic farm at the forest edge" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Organic farm</h3><p className="m-0 text-sm">See where your lunch comes from, and lend a hand.</p></div>
+            <div><Photo name="telescope" alt="A telescope pointed at the evening sky" frameClassName="aspect-[4/3] w-full rounded-md" sizes={QUARTER} /><h3 className="mt-3 mb-1 font-display text-xl font-medium sm:text-2xl">Stargazing and bonfires</h3><p className="m-0 text-sm">Dark skies, a telescope, and stories around the fire.</p></div>
           </div>
         </div>
       </section>
@@ -203,10 +146,10 @@ export default function LandsEndLanding() {
         <h2 className="m-0 max-w-3xl font-display text-4xl font-medium leading-[1.08] md:text-5xl">Four ways to rest in the forest</h2>
         <p className="mt-5 max-w-2xl">All built from local wood, bamboo and stone, and all air-conditioned. Choose a meal plan with your room: breakfast only, breakfast and one meal, or all meals.</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><img src={landsEndImage("rvyom")} alt="Vyom room" className="w-32 shrink-0 object-cover sm:aspect-[4/3] sm:w-full" /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC tower room</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Vyom</h3><p className="m-0 text-sm">The one with the view. Sleeps two.</p><p className="mt-auto pt-2 text-sm"><strong>₹5,200 to ₹6,800</strong> per room per night</p></div></div>
-          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><img src={landsEndImage("raranya")} alt="Aranya room" className="w-32 shrink-0 object-cover sm:aspect-[4/3] sm:w-full" /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC double room, forest-themed</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Aranya</h3><p className="m-0 text-sm">Sleeps two. Each room is named for a tree of Sumiran.</p><p className="mt-auto pt-2 text-sm"><strong>₹4,200 to ₹5,800</strong> per room per night</p></div></div>
-          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><img src={landsEndImage("rnikunj")} alt="Nikunj room" className="w-32 shrink-0 object-cover sm:aspect-[4/3] sm:w-full" /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC double room, flower-themed</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Nikunj</h3><p className="m-0 text-sm">Sleeps two, simple and warm.</p><p className="mt-auto pt-2 text-sm"><strong>₹3,200 to ₹4,800</strong> per room per night</p></div></div>
-          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><img src={landsEndImage("rsangat")} alt="Sangat dormitory" className="w-32 shrink-0 object-cover sm:aspect-[4/3] sm:w-full" /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">Shared AC dormitory</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Sangat</h3><p className="m-0 text-sm">For friends and groups who like company.</p><p className="mt-auto pt-2 text-sm"><strong>₹1,200 to ₹2,000</strong> per person per night</p></div></div>
+          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><Photo name="rvyom" alt="Vyom room" frameClassName="w-32 shrink-0 self-stretch sm:aspect-[4/3] sm:w-full" sizes={ROOM} /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC tower room</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Vyom</h3><p className="m-0 text-sm">The one with the view. Sleeps two.</p><p className="mt-auto pt-2 text-sm"><strong>₹5,200 to ₹6,800</strong> per room per night</p></div></div>
+          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><Photo name="raranya" alt="Aranya room" frameClassName="w-32 shrink-0 self-stretch sm:aspect-[4/3] sm:w-full" sizes={ROOM} /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC double room, forest-themed</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Aranya</h3><p className="m-0 text-sm">Sleeps two. Each room is named for a tree of Sumiran.</p><p className="mt-auto pt-2 text-sm"><strong>₹4,200 to ₹5,800</strong> per room per night</p></div></div>
+          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><Photo name="rnikunj" alt="Nikunj room" frameClassName="w-32 shrink-0 self-stretch sm:aspect-[4/3] sm:w-full" sizes={ROOM} /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">AC double room, flower-themed</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Nikunj</h3><p className="m-0 text-sm">Sleeps two, simple and warm.</p><p className="mt-auto pt-2 text-sm"><strong>₹3,200 to ₹4,800</strong> per room per night</p></div></div>
+          <div className="flex overflow-hidden rounded-lg bg-forest text-cream sm:flex-col"><Photo name="rsangat" alt="Sangat dormitory" frameClassName="w-32 shrink-0 self-stretch sm:aspect-[4/3] sm:w-full" sizes={ROOM} /><div className="flex grow flex-col gap-1.5 p-4 sm:p-6"><p className="m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">Shared AC dormitory</p><h3 className="m-0 font-display text-3xl font-medium leading-none sm:text-4xl">Sangat</h3><p className="m-0 text-sm">For friends and groups who like company.</p><p className="mt-auto pt-2 text-sm"><strong>₹1,200 to ₹2,000</strong> per person per night</p></div></div>
         </div>
         <p className="mt-6 text-[15px]">Extra person in a double room: ₹1,800 in Nikunj and ₹2,000 in Aranya or Vyom, per night with all meals. Discounted tariffs for longer stays on request. 5% GST extra.</p>
       </section>
@@ -217,7 +160,7 @@ export default function LandsEndLanding() {
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold">EDUNIC · For schools</p>
             <h2 className="m-0 font-display text-4xl font-medium leading-[1.08] md:text-5xl">The forest as a classroom</h2>
             <p className="mt-6">EDUNIC is our nature and adventure learning programme for students of Class 4 and above, aligned with NEP 2020 and its Bagless Days. No activity is done for its own sake. Even a zipline ride is a lesson in how it works and why it matters.</p>
-            <img src={landsEndImage("school")} alt="A group of students learning about plants beside a flower bed" className="mt-8 aspect-[4/3] w-full rounded-lg object-cover" />
+            <Photo name="school" alt="A group of students learning about plants beside a flower bed" frameClassName="mt-8 aspect-[4/3] w-full rounded-lg" sizes={HALF} />
           </div>
           <div className="flex flex-col gap-3.5">
             <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Young Explorers: A Forest Excursion</p>
@@ -234,7 +177,7 @@ export default function LandsEndLanding() {
       </section>
 
       <section id="food" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 md:gap-14 md:py-26">
-        <img src={landsEndImage("bonfire")} alt="Dinner around a fire pit outside the cottages" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <Photo name="bonfire" alt="Dinner around a fire pit outside the cottages" frameClassName="aspect-[4/3] w-full rounded-lg" sizes={HALF} />
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-bark">The kitchen</p>
           <h2 className="m-0 font-display text-4xl font-medium leading-[1.08] md:text-5xl">Simple food, grown close by</h2>

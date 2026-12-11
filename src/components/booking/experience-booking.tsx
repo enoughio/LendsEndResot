@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
 import {
   compute,
@@ -20,6 +21,12 @@ const META = "text-xs text-ink-soft";
 const PILL = "shrink-0 rounded-full bg-forest px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cream";
 const BTN =
   "inline-flex min-h-12 w-full items-center justify-center rounded-full px-4 text-center text-sm font-semibold leading-tight no-underline";
+const EXP_IMAGE_SIZES = "(min-width: 1280px) 250px, (min-width: 640px) 45vw, 96px";
+const ROOM_IMAGE_SIZES = "(min-width: 1280px) 200px, (min-width: 640px) 45vw, 112px";
+
+function CoverImage({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
+  return <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />;
+}
 
 function BookingAction({ model }: { model: BookingModel }) {
   if (model.callNeeded) {
@@ -46,15 +53,6 @@ function BookingAction({ model }: { model: BookingModel }) {
 export default function ExperienceBooking() {
   const [state, setState] = useState<BookingState>(initialBookingState);
   const model = useMemo(() => compute(state), [state]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = "smooth";
-    return () => {
-      root.style.scrollBehavior = previous;
-    };
-  }, []);
 
   const patch = (next: Partial<BookingState> | ((current: BookingState) => Partial<BookingState>)) => {
     setState((current) => ({ ...current, ...(typeof next === "function" ? next(current) : next) }));
@@ -150,8 +148,8 @@ export default function ExperienceBooking() {
                   aria-pressed={experience.selected}
                   onClick={() => patch((current) => pickExp(current, experience.id))}
                 >
-                  <span className="relative w-24 shrink-0 sm:aspect-[16/10] sm:w-full">
-                    <img src={landsEndImage(experience.img)} alt="" className="absolute inset-0 size-full object-cover" />
+                  <span className="relative w-24 shrink-0 overflow-hidden sm:aspect-[16/10] sm:w-full">
+                    <CoverImage src={landsEndImage(experience.img)} alt="" sizes={EXP_IMAGE_SIZES} />
                   </span>
                   <span className="flex min-w-0 flex-col gap-1.5 p-3.5 sm:p-4 sm:pb-5">
                     <span className="flex items-start justify-between gap-2">
@@ -222,8 +220,8 @@ export default function ExperienceBooking() {
                   aria-pressed={room.selected}
                   onClick={() => patch({ room: room.id })}
                 >
-                  <span className="relative w-28 shrink-0 sm:aspect-[4/3] sm:w-full">
-                    <img src={landsEndImage(room.img)} alt={`${room.name} room`} className="absolute inset-0 size-full object-cover" />
+                  <span className="relative w-28 shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-full">
+                    <CoverImage src={landsEndImage(room.img)} alt={`${room.name} room`} sizes={ROOM_IMAGE_SIZES} />
                   </span>
                   <span className="flex min-w-0 flex-col gap-1.5 p-3.5 sm:p-4 sm:pb-5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{room.kind}</span>

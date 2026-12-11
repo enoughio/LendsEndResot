@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/* Brand tokens for the Land's End landing and experience booking pages.
+   Bare colour names only — numbered palettes such as stone-* and amber-* stay intact. */
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --color-forest: #1f3d2e;
+  --color-bark: #3a2317;
+  --color-cream: #f5eddc;
+  --color-sand: #ede2cb;
+  --color-paper: #fffbf2;
+  --color-highlight: #fff6e2;
+  --color-linen: #f0e4c8;
+  --color-gold: #d4a040;
+  --color-wheat: #f0d9a0;
+  --color-amber: #c8742e;
+  --color-rust: #8a4f1d;
+  --color-ink-soft: #5a3a22;
+}
+
+.le-site {
+  --font-sans: var(--font-le-sans), Montserrat, system-ui, sans-serif;
+  --font-display: var(--font-le-display), "Cormorant Garamond", Georgia, serif;
+  min-height: 100vh;
+}
+
 html,
 body {
 	width: 100%;

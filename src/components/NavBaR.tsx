@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 // import EventRibbon from "./EventRibbon";
 
@@ -11,6 +12,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 const NavBaR = () => {
   // const session = { user: { role: "ADMIN" } };
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isNavVisible, setIsNavVisible] = useState(true);
   const lastScrollYRef = useRef(0);
@@ -43,6 +45,8 @@ const NavBaR = () => {
   }, []);
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
+  if (pathname === "/" || pathname === "/booking") return null;
 
   return (
     <nav

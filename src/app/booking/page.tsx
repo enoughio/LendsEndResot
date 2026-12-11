@@ -1,5 +1,21 @@
-import { Metadata } from 'next';
-import { OverviewPage } from '@/components/booking/overview-page'
+import { Metadata } from "next";
+// import { OverviewPage } from "@/components/booking/overview-page";
+import ExperienceBooking from "@/components/booking/experience-booking";
+
+export const metadata: Metadata = {
+  title: "Book an experience | Land's End, The Last Resort",
+  description:
+    "Book an experience at Land's End, The Last Resort in Sumiran Forest: half day, full day or an overnight stay.",
+  openGraph: {
+    title: "Book an experience | Land's End, The Last Resort",
+    description:
+      "Book an experience at Land's End, The Last Resort in Sumiran Forest: half day, full day or an overnight stay.",
+    images: ["/gallery/room1.jpeg"],
+  },
+};
+
+/*
+Previous booking metadata, kept so it can be restored:
 
 export const metadata: Metadata = {
   title: "Land's End | Book Your Stay",
@@ -10,15 +26,20 @@ export const metadata: Metadata = {
     images: ['/gallery/room1.jpeg'],
   },
 };
+*/
 
 const Page = () => {
+  return <ExperienceBooking />;
+
+  /*
+  Previous booking page. Restore by deleting the return above and uncommenting this block.
   return (
     <OverviewPage />
   )
-}
+  */
+};
 
-export default Page
-
+export default Page;
 
 // import React from 'react'
 

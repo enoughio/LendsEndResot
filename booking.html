@@ -346,6 +346,9 @@
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
+  .block {
+    display: block;
+  }
   .flex {
     display: flex;
   }
@@ -434,6 +437,9 @@
   }
   .min-w-10 {
     min-width: calc(var(--spacing) * 10);
+  }
+  .min-w-14 {
+    min-width: calc(var(--spacing) * 14);
   }
   .flex-1 {
     flex: 1;
@@ -663,6 +669,9 @@
   .bg-gold {
     background-color: var(--color-gold);
   }
+  .bg-highlight {
+    background-color: var(--color-highlight);
+  }
   .bg-linen {
     background-color: var(--color-linen);
   }
@@ -730,9 +739,6 @@
   }
   .py-1 {
     padding-block: var(--spacing);
-  }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
@@ -913,6 +919,12 @@
   .text-cream {
     color: var(--color-cream);
   }
+  .text-cream\/80 {
+    color: color-mix(in srgb, #F5EDDC 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-cream) 80%, transparent);
+    }
+  }
   .text-forest {
     color: var(--color-forest);
   }
@@ -1048,6 +1060,12 @@
   .disabled\:cursor-not-allowed:disabled {
     cursor: not-allowed;
   }
+  .disabled\:bg-forest\/30:disabled {
+    background-color: color-mix(in srgb, #1F3D2E 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-forest) 30%, transparent);
+    }
+  }
   .disabled\:opacity-50:disabled {
     opacity: 50%;
   }
@@ -1083,11 +1101,11 @@
     .sm\:w-full {
       width: 100%;
     }
+    .sm\:max-w-64 {
+      max-width: calc(var(--spacing) * 64);
+    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sm\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .sm\:flex-col {
       flex-direction: column;
@@ -1095,17 +1113,14 @@
     .sm\:flex-row {
       flex-direction: row;
     }
-    .sm\:items-end {
-      align-items: flex-end;
+    .sm\:items-stretch {
+      align-items: stretch;
     }
     .sm\:justify-between {
       justify-content: space-between;
     }
     .sm\:gap-4 {
       gap: calc(var(--spacing) * 4);
-    }
-    .sm\:gap-7 {
-      gap: calc(var(--spacing) * 7);
     }
     .sm\:self-start {
       align-self: flex-start;
@@ -1484,17 +1499,11 @@
   </section>
 
   <section id="sec3" aria-labelledby="s3" class="scroll-mt-20 transition-opacity">
-    <div class="mb-5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1"><span class="font-display text-4xl leading-none text-amber">3</span><h2 id="s3" class="m-0 font-display text-3xl font-medium">Choose your room and meal plan</h2><span class="text-[13px]">Overnight stays only. All rooms are air-conditioned.</span></div>
+    <div class="mb-5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1"><span class="font-display text-4xl leading-none text-amber">3</span><h2 id="s3" class="m-0 font-display text-3xl font-medium">Choose your rooms</h2><span class="text-[13px]">Overnight stays only. Book as many rooms as you need.</span></div>
     <div id="room-list" class="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"></div>
-    <div class="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-7">
-      <div class="flex flex-1 flex-col gap-2"><span id="plbl" class="text-[13px] font-medium">Meal plan</span><div id="plan-list" role="group" aria-labelledby="plbl" class="grid gap-2.5 sm:grid-cols-3"></div></div>
-      <div class="flex flex-col gap-2"><span id="nlbl" class="text-[13px] font-medium">Nights</span>
-        <div role="group" aria-labelledby="nlbl" class="flex items-center gap-3">
-          <button type="button" id="n-dec" aria-label="Fewer nights" class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-forest text-2xl text-cream disabled:cursor-not-allowed disabled:opacity-50">−</button>
-          <span id="n-val" class="min-w-10 text-center font-display text-3xl">1</span>
-          <button type="button" id="n-inc" aria-label="More nights" class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-forest text-2xl text-cream disabled:cursor-not-allowed disabled:opacity-50">+</button>
-        </div>
-      </div>
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+      <p class="m-0 flex-1 rounded-lg bg-linen p-4 text-[15px]"><strong>Every stay includes all meals:</strong> breakfast, lunch, evening tea and dinner, whether you take them or not. Each private room sleeps two, with room for one extra person.</p>
+      <p class="m-0 rounded-lg border border-forest/25 p-4 text-[15px] sm:max-w-64">Need more rooms than shown, or the whole property? Call <a href="tel:+918109669604" class="font-semibold text-forest">+91 81096 69604</a>.</p>
     </div>
   </section>
 
@@ -1502,6 +1511,7 @@
     <div class="mb-5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1"><span id="detailsNum" class="font-display text-4xl leading-none text-amber">3</span><h2 id="s4" class="m-0 font-display text-3xl font-medium">Your details</h2></div>
     <div class="grid gap-5 sm:grid-cols-2">
       <label class="flex flex-col gap-1.5 text-[13px] font-medium"><span id="dlbl">Date of visit</span><input type="date" id="f-date" class="min-h-12 w-full rounded-md border border-forest/35 bg-paper px-3.5 text-base text-forest"></label>
+      <label id="checkoutWrap" hidden class="flex flex-col gap-1.5 text-[13px] font-medium"><span>Check-out date <span id="nightsLabel" class="font-semibold text-amber"></span></span><input type="date" id="f-checkout" class="min-h-12 w-full rounded-md border border-forest/35 bg-paper px-3.5 text-base text-forest"></label>
       <div class="flex flex-col gap-1.5 text-[13px] font-medium"><span id="glbl">Number of guests</span>
         <div role="group" aria-labelledby="glbl" class="flex items-center gap-3">
           <button type="button" id="g-dec" aria-label="Fewer guests" class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-forest text-2xl text-cream">−</button>
@@ -1521,7 +1531,8 @@
   <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Your booking</p>
   <div><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Experiences</div><div id="sumExp" class="font-display text-xl">Not chosen yet</div></div>
   <div><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Visit</div><div id="sumVisit" class="font-display text-xl">Not chosen yet</div></div>
-  <div id="sumRoomWrap" hidden><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Room</div><div id="sumRoom" class="font-display text-xl">Not chosen yet</div></div>
+  <div><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold" id="sumDatesLbl">Date</div><div id="sumDates" class="font-display text-xl">Not chosen yet</div></div>
+  <div id="sumRoomWrap" hidden><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Rooms</div><div id="sumRoom" class="font-display text-xl">Not chosen yet</div></div>
   <div id="sumNightsWrap" hidden><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Nights</div><div id="sumNights" class="font-display text-xl">1</div></div>
   <div><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Guests</div><div id="sumGuests" class="font-display text-xl">2</div></div>
   <div><div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Our shared promise</div><div id="sumRules" class="font-display text-xl">Not yet agreed</div></div>
@@ -1535,7 +1546,7 @@
 <footer class="bg-forest text-cream">
   <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-[13px] sm:flex-row sm:justify-between sm:px-8">
     <span>Pre-bookings only. 5% GST extra on all tariffs.</span>
-    <span><a href="tel:+918871317382" class="text-cream">+91 88713 17382</a> · <a href="mailto:landsend.sumiran@gmail.com" class="text-cream">landsend.sumiran@gmail.com</a></span>
+    <span><a href="tel:+918109669604" class="text-cream">+91 81096 69604</a> · <a href="mailto:landsend.sumiran@gmail.com" class="text-cream">landsend.sumiran@gmail.com</a></span>
   </div>
 </footer>
 
@@ -1557,48 +1568,61 @@ document.querySelectorAll('img[data-img]').forEach(function(i){i.src=window.__IM
 document.querySelectorAll('img[data-fallback]').forEach(function(i){i.onerror=function(){i.onerror=null;i.src=window.__IMG[i.dataset.fallback];};if(i.complete&&!i.naturalWidth)i.onerror();});
 // ===== Land's End booking: data and pricing (source: Land's End Brochure 2026-27) =====
 // Edit prices, inclusions and add-ons here.
-var WHATSAPP = '918871317382';
+var WHATSAPP = '918109669604';
 var VNAMES = { half: 'Half Day', full: 'Full Day', overnight: 'Overnight' };
 var ALLV = ['half', 'full', 'overnight'];
-var CALL = '+91 88713 17382', CALL_TEL = 'tel:+918871317382';
+var GUIDE_FEE = { half: 500, full: 750 }; // day visits for groups of 1 to 3: flat guide fee per group, plus GST. Not charged on Sundays (small groups are merged).
+var CALL = '+91 81096 69604', CALL_TEL = 'tel:+918109669604';
 // inc = included in these visits. addon = can be added to these visits, price on request.
 var EXPS = [
-  { id: 'walk', name: 'Guided Forest Immersion Walk', img: 'stone', blurb: 'With our naturalist, attuned to the season, ending at the water’s edge.', inc: ['half', 'full', 'overnight'], addon: [] },
-  { id: 'kayak', name: 'Kayaking', img: 'kayak', blurb: 'On the 60-acre lake, with our team close by.', inc: ['full', 'overnight'], addon: [] },
-  { id: 'archery', name: 'Archery, Air-Rifle Shooting and Sports', img: 'archery', blurb: 'Supervised and open to all ages. Air rifles on the range only.', inc: ['half', 'full', 'overnight'], addon: [] },
-  { id: 'farm', name: 'Farm and Gaushala', img: 'farm', blurb: 'The kitchen garden, the orchards and the cows. The gaushala is part of full-day and overnight visits.', inc: ['half', 'full', 'overnight'], addon: [] },
-  { id: 'lake', name: 'Lake and Water Bodies', img: 'pond', blurb: 'The lake and Sumiran’s quiet forest streams.', inc: ['full', 'overnight'], addon: [] },
-  { id: 'yoga', name: 'Yoga and Meditation', img: 'yoga', blurb: 'Guided, gentle, in the open air. Part of every stay, and an add-on for day visitors.', inc: ['overnight'], addon: ['half', 'full'] },
-  { id: 'night', name: 'Bonfire, Night Walk and Stargazing', img: 'telescope', blurb: 'Dinner by the fire, the forest after dark, then the sky through a telescope.', inc: ['overnight'], addon: [], tag: 'Geminid meteor shower: 13 to 14 December' },
-  { id: 'story', name: 'Storytelling Circle', img: 'bonfire', blurb: 'Quiet voices and slow listening around the fire. For groups of 10 or more.', inc: [], addon: ['half', 'full', 'overnight'], minGroup: 10 },
-  { id: 'zip', name: 'Zipline', img: 'zipline', blurb: 'Across the forest canopy, harnessed and supervised.', inc: [], addon: ['half', 'full', 'overnight'] }
+  { id: 'walk', name: 'Guided Forest Immersion Walk', img: 'stone', blurb: 'Every morning after half an hour of silence, with our naturalist. Slow, attentive, attuned to the season, ending at the water\u2019s edge.', inc: ['half', 'full', 'overnight'], addon: [] },
+  { id: 'kayak', name: 'Kayaking', img: 'kayak', blurb: 'Paddle out on the 60-acre lake, with our team close by. Life jackets on, phones away, nothing but the water.', inc: ['full', 'overnight'], addon: [] },
+  { id: 'archery', name: 'Archery, Air-Rifle Shooting and Sports', img: 'archery', blurb: 'Learn to stand, breathe and release on an open meadow. Air rifles on the range only, with a trained instructor. Open to all ages.', inc: ['half', 'full', 'overnight'], addon: [] },
+  { id: 'farm', name: 'Farm and Gaushala', img: 'farm', blurb: 'See where your lunch comes from, lend a hand in the kitchen garden, and meet the cows at the gaushala (full day and overnight).', inc: ['half', 'full', 'overnight'], addon: [] },
+  { id: 'lake', name: 'Lake and Water Bodies', img: 'pond', blurb: 'Ninety acres of water: the lake, the weirs and Sumiran\u2019s quiet forest streams. Good for birding and long, still evenings.', inc: ['full', 'overnight'], addon: [] },
+  { id: 'yoga', name: 'Yoga and Meditation', img: 'yoga', blurb: 'Morning practice on the lawn as the forest wakes up. Guided, gentle, in the open air. An add-on for day visits.', inc: ['overnight'], addon: ['half', 'full'] },
+  { id: 'night', name: 'Bonfire, Night Walk and Stargazing', img: 'telescope', blurb: 'Dinner by the fire, then the forest after dark with a guide, and the Moon, planets and star clusters through our telescope.', inc: ['overnight'], addon: [], tag: 'Seasonal sky nights, like the Geminid meteor shower, through the year' },
+  { id: 'story', name: 'Storytelling Circle', img: 'bonfire', blurb: 'Quiet voices and slow listening around the fire, led by our storytellers. For groups of ten or more.', inc: [], addon: ['half', 'full', 'overnight'], minGroup: 10 },
+  { id: 'zip', name: 'Zipline', img: 'zipline', blurb: 'A ride across the forest canopy, harnessed and supervised. Ten seconds of flight, and a view of Sumiran you won\u2019t get any other way.', inc: [], addon: ['half', 'full', 'overnight'] }
 ];
 var VISITS = [
-  { id: 'half', name: 'Half Day', when: '12:30 PM to 5 PM', price: 1000, min: 4, includes: 'Forest walk, archery, air-rifle shooting, sports and farm visit. Lunch and high tea.' },
-  { id: 'full', name: 'Full Day', when: '8:30 AM to 5 PM', price: 1500, min: 4, includes: 'Forest walk, kayaking, archery, shooting, sports, farm, lake and gaushala visits. Breakfast, lunch and high tea.' },
-  { id: 'overnight', name: 'Overnight Stay', when: 'Check in 12 PM, check out 11 AM', price: null, min: 1, includes: 'Every experience except the zipline and storytelling, plus meals as per your plan.' }
+  { id: 'half', name: 'Half Day', when: '12:30 PM to 5 PM', price: 1000, includes: 'Forest walk, archery, air-rifle shooting, sports and farm visit. Lunch and high tea.' },
+  { id: 'full', name: 'Full Day', when: '8:30 AM to 5 PM', price: 1500, includes: 'Forest walk, kayaking, archery, shooting, sports, farm, lake and gaushala visits. Breakfast, lunch and high tea.' },
+  { id: 'overnight', name: 'Overnight Stay', when: 'Check in 12 PM, check out 11 AM', price: null, includes: 'All meals (breakfast, lunch, evening tea and dinner) and every experience except the zipline and storytelling.' }
 ];
-var PLANS = ['Breakfast only', 'Breakfast and one meal', 'All meals'];
-// Sangat is priced per person per night. Others per room per night for two; extra = extra person per night (all meals).
+// Every stay includes all meals. Sangat is priced per person per night; the others per room per night for two.
+// extra = extra person per night (up to one extra person per private room).
+// max = how many can be booked online (rooms; beds for Sangat). Beyond that, guests are asked to call.
 var ROOMS = [
-  { id: 'sangat', name: 'Sangat', kind: 'Shared AC dormitory', img: 'rsangat', blurb: 'Dormitory rooms for friends and groups, each themed on a flock of birds.', perPerson: true, prices: [1200, 1600, 2000], max: null },
-  { id: 'nikunj', name: 'Nikunj', kind: 'AC double room, flower-themed', img: 'rnikunj', blurb: 'Sleeps two. Built from local wood, bamboo and stone.', prices: [3200, 4000, 4800], extra: 1800, max: 2 },
-  { id: 'aranya', name: 'Aranya', kind: 'AC double room, forest-themed', img: 'raranya', blurb: 'Sleeps two. Each room is named for a tree: Saal, Mahua, Saja, Sagaun and Palash.', prices: [4200, 5000, 5800], extra: 2000, max: 5 },
-  { id: 'vyom', name: 'Vyom', kind: 'AC tower room, the one with the view', img: 'rvyom', blurb: 'Sleeps two, high above the forest.', prices: [5200, 6000, 6800], extra: 2000, max: 1 }
+  { id: 'vyom', name: 'Vyom', kind: 'AC tower room, the one with the view', img: 'rvyom', blurb: 'Up in the tower, with big windows and a balcony looking out over the lawn and the forest. Sleeps two.', price: 6800, extra: 2000, max: 1 },
+  { id: 'aranya', name: 'Aranya', kind: 'AC double room', img: 'raranya', blurb: 'Sleeps two.', price: 5800, extra: 2000, max: 5 },
+  { id: 'nikunj', name: 'Nikunj', kind: 'AC double room', img: 'rnikunj', blurb: 'Simple and warm, under a woven bamboo ceiling. Sleeps two.', price: 4800, extra: 1800, max: 2 },
+  { id: 'sangat', name: 'Sangat', kind: 'Shared AC dormitory', img: 'rsangat', blurb: 'For friends and groups who like company.', perPerson: true, price: 2000, max: 30 }
 ];
 
 function inr(n) { return '₹' + n.toLocaleString('en-IN'); }
 function listJoin(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
+function nightsBetween(a, b) {
+  if (!a || !b) return 0;
+  var d = (Date.parse(b + 'T00:00:00') - Date.parse(a + 'T00:00:00')) / 86400000;
+  return d > 0 ? Math.round(d) : 0;
+}
+function fmtDate(d) {
+  if (!d) return '';
+  var t = new Date(d + 'T00:00:00');
+  return t.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+
 function compute(s) {
   var chosen = EXPS.filter(function (e) { return s.exp.indexOf(e.id) >= 0; });
   var fits = function (e, v) { return e.inc.indexOf(v) >= 0 || e.addon.indexOf(v) >= 0; };
-  var visit = null, room = null, i;
+  var visit = null, i;
   for (i = 0; i < VISITS.length; i++) if (VISITS[i].id === s.visit) visit = VISITS[i];
-  for (i = 0; i < ROOMS.length; i++) if (ROOMS[i].id === s.room) room = ROOMS[i];
   var overnight = s.visit === 'overnight';
   var isDay = !!visit && !overnight;
   var addons = visit ? chosen.filter(function (e) { return e.addon.indexOf(visit.id) >= 0; }) : [];
+  var q = s.qty || {};
 
   var exps = EXPS.map(function (e) {
     return {
@@ -1615,86 +1639,109 @@ function compute(s) {
     var missing = chosen.filter(function (e) { return !fits(e, v.id); }).map(function (e) { return e.name; });
     return {
       id: v.id, name: v.name, when: v.when, includes: v.includes,
-      priceLabel: v.price ? inr(v.price) + ' per person · min ' + v.min + ' guests' : 'From ₹1,200 per person per night',
+      priceLabel: v.price ? inr(v.price) + ' per person' : 'From \u20b92,000 per person per night',
+      groupNote: v.price ? 'For a group of 3 or less, add ' + inr(GUIDE_FEE[v.id]) + ' + GST for the guide. No guide fee on Sundays.' : '',
       selected: s.visit === v.id, disabled: !ok,
       note: !chosen.length ? '' : (!ok ? 'Does not include ' + listJoin(missing) : (extras.length ? 'Add-on on request: ' + listJoin(extras) : 'Includes everything you chose'))
     };
   });
 
+  // Rooms: guests choose how many of each
+  var privRooms = 0, beds = 0, perNight = 0, picked = [];
   var rooms = ROOMS.map(function (r) {
+    var n = q[r.id] || 0;
+    if (n) {
+      perNight += n * r.price;
+      if (r.perPerson) { beds += n; picked.push(r.name + ' \u00d7 ' + n + (n > 1 ? ' beds' : ' bed')); }
+      else { privRooms += n; picked.push(r.name + ' \u00d7 ' + n + (n > 1 ? ' rooms' : ' room')); }
+    }
     return {
-      id: r.id, name: r.name, kind: r.kind, img: r.img, blurb: r.blurb,
-      priceLabel: r.perPerson ? inr(r.prices[0]) + ' to ' + inr(r.prices[2]) + ' per person per night' : inr(r.prices[0]) + ' to ' + inr(r.prices[2]) + ' per room per night, for two',
-      sub: r.perPerson ? 'Depends on your meal plan' : 'Extra person ' + inr(r.extra) + ' per night, all meals',
-      selected: s.room === r.id, disabled: !overnight
+      id: r.id, name: r.name, kind: r.kind, img: r.img, blurb: r.blurb, qty: n, max: r.max,
+      unit: r.perPerson ? (n === 1 ? 'bed' : 'beds') : (n === 1 ? 'room' : 'rooms'),
+      priceLabel: r.perPerson ? inr(r.price) + ' per person per night' : inr(r.price) + ' per room per night, for two',
+      sub: r.perPerson ? 'All meals included' : 'All meals included \u00b7 Extra person ' + inr(r.extra) + ' per night',
+      maxNote: r.max === 1 ? 'Only one ' + r.name + ' room' : 'Up to ' + r.max + (r.perPerson ? ' beds online' : ' rooms online'),
+      selected: n > 0, disabled: !overnight, canAdd: overnight && n < r.max, canRemove: overnight && n > 0
     };
   });
-  var plans = PLANS.map(function (p, idx) {
-    var price = room ? inr(room.prices[idx]) + (room.perPerson ? ' per person' : ' per room') : '';
-    return { idx: idx, name: p, price: price, selected: s.plan === idx, disabled: !overnight };
-  });
+  var baseCap = privRooms * 2 + beds;          // guests the chosen rooms sleep
+  var maxCap = baseCap + privRooms;            // with one extra person per private room
+  var extraGuests = Math.max(0, s.guests - baseCap);
+  var tooMany = overnight && (privRooms + beds) > 0 && s.guests > maxCap;
+  // Price extra guests against the chosen rooms in order (Vyom, Aranya, Nikunj): one extra per room
+  var extraCost = 0, left = Math.min(extraGuests, privRooms);
+  ROOMS.forEach(function (r) { if (!r.perPerson && left > 0) { var k = Math.min(left, q[r.id] || 0); extraCost += k * r.extra; left -= k; } });
+  perNight += extraCost;
+
+  var nights = overnight ? nightsBetween(s.date, s.checkout) : 0;
+  var badDates = overnight && s.date && s.checkout && nights === 0;
 
   // Estimate
-  var estimate = 'Choose your visit', breakdown = '', exact = false, callNeeded = false;
+  var estimate = 'Choose your visit', breakdown = '', exact = false;
+  var sunday = s.date ? new Date(s.date + 'T00:00:00').getDay() === 0 : false;
+  var small = isDay && s.guests < 4;
+  var fee = small && !sunday;
   if (isDay) {
-    estimate = inr(visit.price * s.guests); exact = true;
-    breakdown = s.guests + ' guests × ' + inr(visit.price);
-  } else if (overnight && !room) {
-    estimate = 'Choose a room';
-  } else if (overnight && room) {
-    var n = s.nights, p = room.prices[s.plan], planName = PLANS[s.plan].toLowerCase();
-    if (room.perPerson) {
-      estimate = inr(p * s.guests * n); exact = true;
-      breakdown = s.guests + ' guests × ' + n + (n > 1 ? ' nights' : ' night') + ' × ' + inr(p) + ', ' + planName;
-    } else {
-      var rooms_ = Math.max(1, Math.floor(s.guests / 2)), extra = Math.max(0, s.guests - rooms_ * 2);
-      if (rooms_ > 1) {
-        callNeeded = true;
-        estimate = 'Please call us';
-        breakdown = s.guests + ' guests need more than one ' + room.name + ' room. For bookings of more than one room, please call ' + CALL + '.';
-      } else {
-        estimate = inr((rooms_ * p + extra * room.extra) * n); exact = true;
-        breakdown = rooms_ + (rooms_ > 1 ? ' rooms' : ' room') + (extra ? ' + ' + extra + ' extra person' : '') + ' × ' + n + (n > 1 ? ' nights' : ' night') + ', ' + planName;
-      }
-    }
+    estimate = inr(visit.price * s.guests + (fee ? GUIDE_FEE[visit.id] : 0)); exact = true;
+    breakdown = s.guests + (s.guests > 1 ? ' guests' : ' guest') + ' \u00d7 ' + inr(visit.price) + (fee ? ' + ' + inr(GUIDE_FEE[visit.id]) + ' guide fee' : '');
+  } else if (overnight && !(privRooms + beds)) {
+    estimate = 'Choose your rooms';
+  } else if (overnight && tooMany) {
+    estimate = 'Add a room';
+    breakdown = 'Your rooms sleep up to ' + maxCap + ' guests. Add a room or a Sangat bed for ' + (s.guests - maxCap) + ' more.';
+  } else if (overnight && !nights) {
+    estimate = inr(perNight) + ' a night';
+    breakdown = listJoin(picked) + (extraGuests && privRooms ? ' + ' + Math.min(extraGuests, privRooms) + ' extra ' + (extraGuests > 1 ? 'people' : 'person') : '') + '. Add your check-out date for the total.';
+  } else if (overnight) {
+    estimate = inr(perNight * nights); exact = true;
+    breakdown = listJoin(picked) + (extraGuests && privRooms ? ' + ' + Math.min(extraGuests, privRooms) + ' extra ' + (extraGuests > 1 ? 'people' : 'person') : '') + ' \u00d7 ' + nights + (nights > 1 ? ' nights' : ' night') + ' (' + inr(perNight) + ' a night), all meals';
   }
 
-  var minG = visit ? visit.min : 1;
   var warnings = [];
-  if (isDay) warnings.push('Day visits are for groups of 4 or more.');
+  if (fee) warnings.push('For a group of 3 or less, a guide fee of ' + inr(GUIDE_FEE[visit.id]) + ' + GST is added. Come on a Sunday and there is no guide fee: small groups join together.');
+  if (small && sunday) warnings.push('No guide fee on Sundays. Small groups join together for the day.');
   if (addons.length) warnings.push(listJoin(addons.map(function (e) { return e.name; })) + (addons.length > 1 ? ' are add-ons' : ' is an add-on') + ' and not in this estimate. We will share the price.');
   if (chosen.some(function (e) { return e.minGroup && s.guests < e.minGroup; })) warnings.push('Storytelling circles are for groups of 10 or more.');
-  if (overnight && s.nights >= 3) warnings.push('Discounted tariffs for longer stays are available on request.');
+  if (overnight && (privRooms + beds) && s.guests < baseCap) warnings.push('Your rooms sleep ' + baseCap + ' guests and you have ' + s.guests + '. The room price stays the same.');
+  if (badDates) warnings.push('Your check-out date must be after your check-in date.');
+  if (overnight && nights >= 3) warnings.push('Discounted tariffs for longer stays are available on request.');
 
-  var ready = !!(s.agreed && chosen.length && visit && (!overnight || room));
+  var hasRooms = privRooms + beds > 0;
+  var ready = !!(s.agreed && chosen.length && visit && (!overnight || (hasRooms && !tooMany)));
   var miss = [];
-  if (!chosen.length) miss.push('an experience'); else if (!visit) miss.push('a visit'); else if (overnight && !room) miss.push('a room');
-  if (!s.date) miss.push('a date');
+  if (!chosen.length) miss.push('an experience'); else if (!visit) miss.push('a visit'); else if (overnight && !hasRooms) miss.push('a room'); else if (tooMany) miss.push('another room');
+  if (!s.date) miss.push(overnight ? 'a check-in date' : 'a date');
+  if (overnight && (!s.checkout || badDates)) miss.push('a check-out date');
   if (!s.name.trim()) miss.push('your name');
   if (!s.phone.trim()) miss.push('your phone');
-  var canSend = s.agreed && ready && miss.length === 0 && !callNeeded;
+  var canSend = s.agreed && ready && miss.length === 0;
 
   var lines = ["Hello Land's End, I would like to book:",
     (chosen.length > 1 ? 'Experiences: ' : 'Experience: ') + chosen.map(function (e) { return e.name; }).join(', '),
     'Visit: ' + (visit ? visit.name : ''),
-    overnight && room ? 'Room: ' + room.name + ' (' + room.kind + '), ' + PLANS[s.plan] : null,
-    overnight ? 'Nights: ' + s.nights : null,
-    'Date: ' + s.date, 'Guests: ' + s.guests,
+    overnight ? 'Rooms: ' + listJoin(picked) + (extraGuests && privRooms ? ' + ' + Math.min(extraGuests, privRooms) + ' extra ' + (extraGuests > 1 ? 'people' : 'person') : '') + ', all meals included' : null,
+    overnight ? 'Check-in: ' + fmtDate(s.date) + ', 12 PM' : 'Date: ' + fmtDate(s.date),
+    overnight ? 'Check-out: ' + fmtDate(s.checkout) + ', 11 AM' : null,
+    overnight ? 'Nights: ' + nights : null,
+    'Guests: ' + s.guests + (fee ? ' (group of 3 or less, guide fee ' + inr(GUIDE_FEE[visit.id]) + ' + GST)' : (small ? ' (small group, Sunday: joins the Sunday group, no guide fee)' : '')),
     addons.length ? 'Add-ons (price on request): ' + addons.map(function (e) { return e.name; }).join(', ') : null,
     'Estimate: ' + estimate + (exact ? ' plus 5% GST' : ''),
     'Name: ' + s.name, 'Phone: ' + s.phone, s.note ? 'Note: ' + s.note : null,
     "I have read the house guidelines and will do my part to keep Land's End peaceful."].filter(Boolean);
 
   return {
-    exps: exps, visits: visits, rooms: rooms, plans: plans, overnight: overnight, isDay: isDay, ready: ready, minGuests: minG,
+    exps: exps, visits: visits, rooms: rooms, overnight: overnight, isDay: isDay, ready: ready, nights: nights,
     estimate: estimate, breakdown: breakdown, gst: exact ? 'Plus 5% GST.' : '', warnings: warnings,
     sumExp: chosen.length ? chosen.map(function (e) { return e.name; }).join(', ') : 'Not chosen yet',
     sumVisit: visit ? visit.name : 'Not chosen yet',
-    sumRoom: room ? room.name + ', ' + PLANS[s.plan].toLowerCase() : 'Not chosen yet',
+    sumRoom: hasRooms ? listJoin(picked) : 'Not chosen yet',
+    sumDates: overnight ? (s.date ? fmtDate(s.date) : 'Check-in?') + ' to ' + (s.checkout ? fmtDate(s.checkout) : 'check-out?') : (s.date ? fmtDate(s.date) : 'Not chosen yet'),
+    sumNights: nights ? nights + (nights > 1 ? ' nights' : ' night') : 'Add dates',
     sumRules: s.agreed ? 'Agreed' : 'Not yet agreed',
-    canSend: canSend, callNeeded: callNeeded, callHref: CALL_TEL, callLabel: 'Call ' + CALL + ' to book',
+    canSend: canSend, callHref: CALL_TEL, callText: CALL,
     missingText: !s.agreed ? 'Tick the box above to continue' : 'Add ' + miss.slice(0, 2).join(' and '),
     waHref: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')),
+    nightsLabel: nights ? nights + (nights > 1 ? ' nights' : ' night') : '',
     dateHint: overnight ? 'Check in 12 PM, check out 11 AM. We recommend arriving before sunset.' : 'Pre-bookings only. We recommend arriving before sunset.'
   };
 }
@@ -1705,14 +1752,19 @@ function pickExp(s, id) {
   var ch = EXPS.filter(function (e) { return ids.indexOf(e.id) >= 0; });
   var av = ALLV.filter(function (v) { return ch.length && ch.every(function (e) { return e.inc.indexOf(v) >= 0 || e.addon.indexOf(v) >= 0; }); });
   var visit = s.visit && av.indexOf(s.visit) >= 0 ? s.visit : (av.length === 1 ? av[0] : null);
-  return { exp: ids, visit: visit, room: visit === 'overnight' ? s.room : null, guests: visit && visit !== 'overnight' ? Math.max(4, s.guests) : s.guests };
+  return { exp: ids, visit: visit };
 }
 function pickVisit(s, id) {
-  return { visit: id, room: id === 'overnight' ? s.room : null, guests: id !== 'overnight' ? Math.max(4, s.guests) : s.guests };
+  return { visit: id };
 }
 function stepGuests(s, d) {
-  var min = s.visit && s.visit !== 'overnight' ? 4 : 1;
-  return { guests: Math.min(60, Math.max(min, s.guests + d)) };
+  return { guests: Math.min(60, Math.max(1, s.guests + d)) };
+}
+function stepRoom(s, id, d) {
+  var r = null; for (var i = 0; i < ROOMS.length; i++) if (ROOMS[i].id === id) r = ROOMS[i];
+  var q = {}; for (var k in (s.qty || {})) q[k] = s.qty[k];
+  q[id] = Math.max(0, Math.min(r.max, (q[id] || 0) + d));
+  return { qty: q };
 }
 
 (function () {
@@ -1741,7 +1793,7 @@ function stepGuests(s, d) {
   if (!book) return;
 
   var IMG = window.__IMG || {};
-  var s = { agreed: false, exp: [], visit: null, room: null, plan: 2, nights: 1, guests: 2, date: '', name: '', phone: '', note: '' };
+  var s = { agreed: false, exp: [], visit: null, qty: {}, guests: 2, date: '', checkout: '', name: '', phone: '', note: '' };
   function $(id) { return document.getElementById(id); }
   function set(patch) { for (var k in patch) s[k] = patch[k]; render(); }
   function dim(id, on) { $(id).classList.toggle('opacity-50', !!on); }
@@ -1770,29 +1822,33 @@ function stepGuests(s, d) {
       return '<button type="button" class="' + CARD + ' flex-col gap-1.5 p-5 disabled:opacity-50" data-visit="' + v.id + '"' + (v.disabled ? ' disabled' : '') + ' aria-pressed="' + v.selected + '">' +
         '<span class="font-display text-[26px] font-semibold leading-tight">' + v.name + '</span><span class="text-xs">' + v.when + '</span>' +
         '<span class="text-sm sm:text-[15px]">' + v.includes + '</span><span class="mt-1.5 text-[15px] font-semibold">' + v.priceLabel + '</span>' +
+        (v.groupNote ? '<span class="text-xs">' + v.groupNote + '</span>' : '') +
         (v.note ? '<span class="' + META + '">' + v.note + '</span>' : '') + '</button>';
     }).join('');
 
     $('room-list').innerHTML = m.rooms.map(function (r) {
-      return '<button type="button" class="' + CARD + ' flex-row sm:flex-col" data-room="' + r.id + '"' + (r.disabled ? ' disabled' : '') + ' aria-pressed="' + r.selected + '">' +
+      var step = 'inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-forest text-xl text-cream disabled:cursor-not-allowed disabled:bg-forest/30';
+      return '<div class="flex overflow-hidden rounded-lg border-2 ' + (r.selected ? 'border-forest bg-highlight' : 'border-forest/20 bg-paper') + ' flex-row sm:flex-col">' +
         '<span class="relative w-28 shrink-0 sm:aspect-[4/3] sm:w-full"><img src="' + IMG[r.img] + '" alt="' + r.name + ' room" class="absolute inset-0 size-full object-cover"></span>' +
-        '<span class="flex min-w-0 flex-col gap-1.5 p-3.5 sm:p-4 sm:pb-5">' +
+        '<span class="flex min-w-0 grow flex-col gap-1.5 p-3.5 sm:p-4">' +
         '<span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">' + r.kind + '</span><span class="font-display text-[26px] font-semibold leading-none">' + r.name + '</span>' +
-        '<span class="text-sm sm:text-[15px]">' + r.blurb + '</span><span class="mt-1 text-sm font-semibold sm:text-[15px]">' + r.priceLabel + '</span><span class="' + META + '">' + r.sub + '</span></span></button>';
-    }).join('');
-
-    $('plan-list').innerHTML = m.plans.map(function (p) {
-      return '<button type="button" class="flex min-h-12 cursor-pointer flex-col items-start justify-center rounded-lg border-2 border-forest/20 bg-paper px-4 py-2 text-left text-sm font-medium text-forest aria-pressed:border-forest aria-pressed:bg-highlight disabled:cursor-not-allowed disabled:opacity-50" data-plan="' + p.idx + '"' + (p.disabled ? ' disabled' : '') + ' aria-pressed="' + p.selected + '">' + p.name + (p.price ? '<small class="mt-0.5 text-xs font-semibold">' + p.price + '</small>' : '') + '</button>';
+        '<span class="text-sm sm:text-[15px]">' + r.blurb + '</span><span class="mt-1 text-sm font-semibold sm:text-[15px]">' + r.priceLabel + '</span><span class="text-xs text-ink-soft">' + r.sub + '</span>' +
+        '<span class="mt-auto flex items-center gap-3 pt-3" role="group" aria-label="' + r.name + ' ' + r.unit + '">' +
+        '<button type="button" class="' + step + '" data-room-dec="' + r.id + '" aria-label="One fewer ' + r.name + '"' + (r.canRemove ? '' : ' disabled') + '>\u2212</button>' +
+        '<span class="min-w-14 text-center"><span class="block font-display text-2xl leading-none">' + r.qty + '</span><span class="text-[11px]">' + r.unit + '</span></span>' +
+        '<button type="button" class="' + step + '" data-room-inc="' + r.id + '" aria-label="One more ' + r.name + '"' + (r.canAdd ? '' : ' disabled') + '>+</button>' +
+        '</span><span class="text-[11px] text-ink-soft">' + r.maxNote + '</span></span></div>';
     }).join('');
 
     $('needrules').hidden = s.agreed;
     $('noexp').hidden = !!s.exp.length || !s.agreed;
     dim('sec1', !s.agreed); dim('sec2', !s.exp.length); dim('sec3', !m.overnight); dim('sec4', !m.ready);
-    $('n-dec').disabled = $('n-inc').disabled = !m.overnight;
     $('detailsNum').textContent = m.overnight ? '4' : '3';
     $('dlbl').textContent = m.overnight ? 'Check-in date' : 'Date of visit';
+    $('checkoutWrap').hidden = !m.overnight;
+    $('nightsLabel').textContent = m.nightsLabel ? '· ' + m.nightsLabel : '';
+    var ci = $('f-checkout'); ci.min = s.date ? addDays(s.date, 1) : today(1);
     $('g-val').textContent = s.guests;
-    $('n-val').textContent = s.nights;
     $('dateHint').textContent = m.dateHint;
 
     $('sumExp').textContent = m.sumExp;
@@ -1800,7 +1856,9 @@ function stepGuests(s, d) {
     $('sumRoomWrap').hidden = !m.overnight;
     $('sumRoom').textContent = m.sumRoom;
     $('sumNightsWrap').hidden = !m.overnight;
-    $('sumNights').textContent = s.nights;
+    $('sumNights').textContent = m.sumNights;
+    $('sumDates').textContent = m.sumDates;
+    $('sumDatesLbl').textContent = m.overnight ? 'Dates' : 'Date';
     $('sumGuests').textContent = s.guests;
     $('sumRules').textContent = m.sumRules;
     $('estimate').textContent = $('m-estimate').textContent = m.estimate;
@@ -1808,9 +1866,7 @@ function stepGuests(s, d) {
     $('gst').textContent = m.gst;
     $('warnings').innerHTML = m.warnings.map(function (w) { return '<li>' + w + '</li>'; }).join('');
 
-    var action = m.callNeeded
-      ? '<a class="' + BTN + ' bg-gold text-forest" href="' + m.callHref + '">' + m.callLabel + '</a>'
-      : m.canSend
+    var action = m.canSend
         ? '<a class="' + BTN + ' bg-gold text-forest" href="' + m.waHref + '" target="_blank" rel="noopener">Send booking request</a>'
         : '<button type="button" class="' + BTN + ' cursor-not-allowed bg-cream/15 text-cream" disabled>' + m.missingText + '</button>';
     document.querySelectorAll('[data-action]').forEach(function (el) { el.innerHTML = action; });
@@ -1821,18 +1877,23 @@ function stepGuests(s, d) {
     if (!b || b.disabled) return;
     if (b.dataset.exp) set(pickExp(s, b.dataset.exp));
     else if (b.dataset.visit) set(pickVisit(s, b.dataset.visit));
-    else if (b.dataset.room) set({ room: b.dataset.room });
-    else if (b.dataset.plan) set({ plan: +b.dataset.plan });
+    else if (b.dataset.roomInc) set(stepRoom(s, b.dataset.roomInc, 1));
+    else if (b.dataset.roomDec) set(stepRoom(s, b.dataset.roomDec, -1));
     else if (b.id === 'g-inc') set(stepGuests(s, 1));
     else if (b.id === 'g-dec') set(stepGuests(s, -1));
-    else if (b.id === 'n-inc') set({ nights: Math.min(30, s.nights + 1) });
-    else if (b.id === 'n-dec') set({ nights: Math.max(1, s.nights - 1) });
   });
   $('f-agree').addEventListener('change', function (ev) {
-    set(ev.target.checked ? { agreed: true } : { agreed: false, exp: [], visit: null, room: null });
+    set(ev.target.checked ? { agreed: true } : { agreed: false, exp: [], visit: null, qty: {} });
     if (s.agreed) $('sec1').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  [['f-date', 'date'], ['f-name', 'name'], ['f-phone', 'phone'], ['f-note', 'note']].forEach(function (p) {
+  function today(add) { var d = new Date(); return addDays(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), add || 0); }
+  function addDays(iso, n) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); var m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+  $('f-date').min = today(0);
+  // When the check-in date changes, keep the check-out date valid (default: one night)
+  $('f-date').addEventListener('change', function () {
+    if (s.date && (!s.checkout || s.checkout <= s.date)) { s.checkout = addDays(s.date, 1); $('f-checkout').value = s.checkout; render(); }
+  });
+  [['f-date', 'date'], ['f-checkout', 'checkout'], ['f-name', 'name'], ['f-phone', 'phone'], ['f-note', 'note']].forEach(function (p) {
     $(p[0]).addEventListener('input', function (ev) { var o = {}; o[p[1]] = ev.target.value; set(o); });
   });
   render();

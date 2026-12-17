@@ -4,12 +4,17 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
 import {
+  CALL,
+  CALL_TEL,
+  addDays,
   compute,
   initialBookingState,
   landsEndImage,
   pickExp,
   pickVisit,
   stepGuests,
+  stepRoom,
+  todayIso,
   type BookingModel,
   type BookingState,
 } from "@/components/booking/experience-data";
@@ -20,6 +25,8 @@ const META = "text-xs text-ink-soft";
 const PILL = "shrink-0 rounded-full bg-forest px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cream";
 const BTN =
   "inline-flex min-h-12 w-full items-center justify-center rounded-full px-4 text-center text-sm font-semibold leading-tight no-underline";
+const STEP =
+  "inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-forest text-xl text-cream disabled:cursor-not-allowed disabled:bg-forest/30";
 const EXP_IMAGE_SIZES = "(min-width: 1280px) 250px, (min-width: 640px) 45vw, 96px";
 const ROOM_IMAGE_SIZES = "(min-width: 1280px) 200px, (min-width: 640px) 45vw, 112px";
 
@@ -28,13 +35,6 @@ function CoverImage({ src, alt, sizes }: { src: string; alt: string; sizes: stri
 }
 
 function BookingAction({ model }: { model: BookingModel }) {
-  if (model.callNeeded) {
-    return (
-      <a className={`${BTN} bg-gold text-forest`} href={model.callHref}>
-        {model.callLabel}
-      </a>
-    );
-  }
   if (model.canSend) {
     return (
       <a className={`${BTN} bg-gold text-forest`} href={model.waHref} target="_blank" rel="noopener">
@@ -52,6 +52,8 @@ function BookingAction({ model }: { model: BookingModel }) {
 export default function ExperienceBooking() {
   const [state, setState] = useState<BookingState>(initialBookingState);
   const model = useMemo(() => compute(state), [state]);
+  const minDate = useMemo(() => todayIso(0), []);
+  const checkoutMin = state.date ? addDays(state.date, 1) : todayIso(1);
 
   const patch = (next: Partial<BookingState> | ((current: BookingState) => Partial<BookingState>)) => {
     setState((current) => ({ ...current, ...(typeof next === "function" ? next(current) : next) }));
@@ -101,7 +103,7 @@ export default function ExperienceBooking() {
                   setState((current) =>
                     checked
                       ? { ...current, agreed: true }
-                      : { ...current, agreed: false, exp: [], visit: null, room: null }
+                      : { ...current, agreed: false, exp: [], visit: null, qty: {} }
                   );
                   if (checked) {
                     document.getElementById("sec1")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -181,6 +183,7 @@ export default function ExperienceBooking() {
                   <span className="text-xs">{visit.when}</span>
                   <span className="text-sm sm:text-[15px]">{visit.includes}</span>
                   <span className="mt-1.5 text-[15px] font-semibold">{visit.priceLabel}</span>
+                  {visit.groupNote ? <span className="text-xs">{visit.groupNote}</span> : null}
                   {visit.note ? <span className={META}>{visit.note}</span> : null}
                 </button>
               ))}
@@ -194,75 +197,60 @@ export default function ExperienceBooking() {
           >
             <div className="mb-5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
               <span className="font-display text-4xl leading-none text-amber">3</span>
-              <h2 id="s3" className="m-0 font-display text-3xl font-medium">Choose your room and meal plan</h2>
-              <span className="text-[13px]">Overnight stays only. All rooms are air-conditioned.</span>
+              <h2 id="s3" className="m-0 font-display text-3xl font-medium">Choose your rooms</h2>
+              <span className="text-[13px]">Overnight stays only. Book as many rooms as you need.</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
               {model.rooms.map((room) => (
-                <button
+                <div
                   key={room.id}
-                  type="button"
-                  className={`${CARD} flex-row sm:flex-col`}
-                  disabled={room.disabled}
-                  aria-pressed={room.selected}
-                  onClick={() => patch({ room: room.id })}
+                  className={`flex overflow-hidden rounded-lg border-2 flex-row sm:flex-col ${room.selected ? "border-forest bg-highlight" : "border-forest/20 bg-paper"}`}
                 >
                   <span className="relative w-28 shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-full">
                     <CoverImage src={landsEndImage(room.img)} alt={`${room.name} room`} sizes={ROOM_IMAGE_SIZES} />
                   </span>
-                  <span className="flex min-w-0 flex-col gap-1.5 p-3.5 sm:p-4 sm:pb-5">
+                  <span className="flex min-w-0 grow flex-col gap-1.5 p-3.5 sm:p-4">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{room.kind}</span>
                     <span className="font-display text-[26px] font-semibold leading-none">{room.name}</span>
                     <span className="text-sm sm:text-[15px]">{room.blurb}</span>
                     <span className="mt-1 text-sm font-semibold sm:text-[15px]">{room.priceLabel}</span>
                     <span className={META}>{room.sub}</span>
+                    <span className="mt-auto flex items-center gap-3 pt-3" role="group" aria-label={`${room.name} ${room.unit}`}>
+                      <button
+                        type="button"
+                        className={STEP}
+                        aria-label={`One fewer ${room.name}`}
+                        disabled={!room.canRemove}
+                        onClick={() => patch((current) => stepRoom(current, room.id, -1))}
+                      >
+                        −
+                      </button>
+                      <span className="min-w-14 text-center">
+                        <span className="block font-display text-2xl leading-none">{room.qty}</span>
+                        <span className="text-[11px]">{room.unit}</span>
+                      </span>
+                      <button
+                        type="button"
+                        className={STEP}
+                        aria-label={`One more ${room.name}`}
+                        disabled={!room.canAdd}
+                        onClick={() => patch((current) => stepRoom(current, room.id, 1))}
+                      >
+                        +
+                      </button>
+                    </span>
+                    <span className="text-[11px] text-ink-soft">{room.maxNote}</span>
                   </span>
-                </button>
+                </div>
               ))}
             </div>
-            <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-7">
-              <div className="flex flex-1 flex-col gap-2">
-                <span id="plbl" className="text-[13px] font-medium">Meal plan</span>
-                <div role="group" aria-labelledby="plbl" className="grid gap-2.5 sm:grid-cols-3">
-                  {model.plans.map((plan) => (
-                    <button
-                      key={plan.idx}
-                      type="button"
-                      className="flex min-h-12 cursor-pointer flex-col items-start justify-center rounded-lg border-2 border-forest/20 bg-paper px-4 py-2 text-left text-sm font-medium text-forest aria-pressed:border-forest aria-pressed:bg-highlight disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={plan.disabled}
-                      aria-pressed={plan.selected}
-                      onClick={() => patch({ plan: plan.idx })}
-                    >
-                      {plan.name}
-                      {plan.price ? <small className="mt-0.5 text-xs font-semibold">{plan.price}</small> : null}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span id="nlbl" className="text-[13px] font-medium">Nights</span>
-                <div role="group" aria-labelledby="nlbl" className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    aria-label="Fewer nights"
-                    disabled={!model.overnight}
-                    className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-forest text-2xl text-cream disabled:cursor-not-allowed disabled:opacity-50"
-                    onClick={() => patch((current) => ({ nights: Math.max(1, current.nights - 1) }))}
-                  >
-                    −
-                  </button>
-                  <span className="min-w-10 text-center font-display text-3xl">{state.nights}</span>
-                  <button
-                    type="button"
-                    aria-label="More nights"
-                    disabled={!model.overnight}
-                    className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-forest text-2xl text-cream disabled:cursor-not-allowed disabled:opacity-50"
-                    onClick={() => patch((current) => ({ nights: Math.min(30, current.nights + 1) }))}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+              <p className="m-0 flex-1 rounded-lg bg-linen p-4 text-[15px]">
+                <strong>Every stay includes all meals:</strong> breakfast, lunch, evening tea and dinner, whether you take them or not. Each private room sleeps two, with room for one extra person.
+              </p>
+              <p className="m-0 rounded-lg border border-forest/25 p-4 text-[15px] sm:max-w-64">
+                Need more rooms than shown, or the whole property? Call <a href={CALL_TEL} className="font-semibold text-forest">{CALL}</a>.
+              </p>
             </div>
           </section>
 
@@ -280,8 +268,30 @@ export default function ExperienceBooking() {
                 <span>{model.overnight ? "Check-in date" : "Date of visit"}</span>
                 <input
                   type="date"
+                  min={minDate}
                   value={state.date}
-                  onChange={(event) => patch({ date: event.target.value })}
+                  onChange={(event) => {
+                    const date = event.target.value;
+                    patch((current) => {
+                      const next: Partial<BookingState> = { date };
+                      if (date && (!current.checkout || current.checkout <= date)) {
+                        next.checkout = addDays(date, 1);
+                      }
+                      return next;
+                    });
+                  }}
+                  className="min-h-12 w-full rounded-md border border-forest/35 bg-paper px-3.5 text-base text-forest"
+                />
+              </label>
+              <label hidden={!model.overnight} className="flex flex-col gap-1.5 text-[13px] font-medium">
+                <span>
+                  Check-out date {model.nightsLabel ? <span className="font-semibold text-amber">· {model.nightsLabel}</span> : null}
+                </span>
+                <input
+                  type="date"
+                  min={checkoutMin}
+                  value={state.checkout}
+                  onChange={(event) => patch({ checkout: event.target.value })}
                   className="min-h-12 w-full rounded-md border border-forest/35 bg-paper px-3.5 text-base text-forest"
                 />
               </label>
@@ -356,13 +366,17 @@ export default function ExperienceBooking() {
             <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Visit</div>
             <div className="font-display text-xl">{model.sumVisit}</div>
           </div>
+          <div>
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">{model.overnight ? "Dates" : "Date"}</div>
+            <div className="font-display text-xl">{model.sumDates}</div>
+          </div>
           <div hidden={!model.overnight}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Room</div>
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Rooms</div>
             <div className="font-display text-xl">{model.sumRoom}</div>
           </div>
           <div hidden={!model.overnight}>
             <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Nights</div>
-            <div className="font-display text-xl">{state.nights}</div>
+            <div className="font-display text-xl">{model.sumNights}</div>
           </div>
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Guests</div>
@@ -394,7 +408,7 @@ export default function ExperienceBooking() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-[13px] sm:flex-row sm:justify-between sm:px-8">
           <span>Pre-bookings only. 5% GST extra on all tariffs.</span>
           <span>
-            <a href="tel:+918871317382" className="text-cream">+91 88713 17382</a>
+            <a href={CALL_TEL} className="text-cream">{CALL}</a>
             {" · "}
             <a href="mailto:landsend.sumiran@gmail.com" className="text-cream">landsend.sumiran@gmail.com</a>
           </span>

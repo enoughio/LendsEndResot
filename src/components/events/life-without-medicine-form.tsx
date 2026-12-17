@@ -80,7 +80,7 @@ export default function LifeWithoutMedicineForm() {
     setFallbackUrl(null);
 
     const age = Number(values.age);
-    if (!values.name.trim() || !values.phone.trim() || !values.city.trim() || !values.age.trim() || !values.emergency.trim() || !values.room) {
+    if (!values.name.trim() || !values.phone.trim() || !values.city.trim() || !values.age.trim() || !values.emergency.trim() || !values.room || !values.health.trim() || !values.medicines.trim()) {
       setError("Please fill in every required field.");
       return;
     }
@@ -156,12 +156,12 @@ export default function LifeWithoutMedicineForm() {
         <textarea id="lwm-others" name="others" rows={3} placeholder="For example: Sunita Sharma, 62" value={values.others} onChange={(event) => update("others", event.target.value)} className={areaClass} />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="lwm-health" className={labelClass}>Health concerns we should know about <span className="font-normal text-[#3A2317]/70">(optional)</span></label>
-        <textarea id="lwm-health" name="health" rows={3} placeholder="Helps the team plan meals and activities for you" value={values.health} onChange={(event) => update("health", event.target.value)} className={areaClass} />
+        <label htmlFor="lwm-health" className={labelClass}>Health concerns we should know about</label>
+        <textarea id="lwm-health" name="health" rows={3} required placeholder="Helps the team plan meals and activities for you" value={values.health} onChange={(event) => update("health", event.target.value)} className={areaClass} />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="lwm-medicines" className={labelClass}>Medicines you take regularly <span className="font-normal text-[#3A2317]/70">(optional)</span></label>
-        <textarea id="lwm-medicines" name="medicines" rows={3} placeholder="Keep taking them as your own doctor advises" value={values.medicines} onChange={(event) => update("medicines", event.target.value)} className={areaClass} />
+        <label htmlFor="lwm-medicines" className={labelClass}>Medicines you take regularly</label>
+        <textarea id="lwm-medicines" name="medicines" rows={3} required placeholder="Keep taking them as your own doctor advises" value={values.medicines} onChange={(event) => update("medicines", event.target.value)} className={areaClass} />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="lwm-notes" className={labelClass}>Anything else <span className="font-normal text-[#3A2317]/70">(optional)</span></label>

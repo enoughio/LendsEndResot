@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
+import LifeWithoutMedicineForm from "@/components/events/life-without-medicine-form";
 
 const img = {
   hero: "/events/life-without-medicine/2027/hero.jpg",
@@ -17,7 +18,6 @@ const img = {
 
 const whatsappHref =
   "https://wa.me/918109669604?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Life%20Without%20Medicine%2C%2023-26%20January%202027.";
-const registerHref = "https://forms.gle/PGXA6w6dJYWZ6WX88";
 
 const elements = [
   { title: "Air and attitude", text: "How you breathe, and how your mindset shapes your health." },
@@ -66,7 +66,7 @@ function ActionLinks({ closing = false }: { closing?: boolean }) {
       <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#D4A040] px-7 text-base font-semibold text-[#1F3D2E] hover:bg-[#e0b155]">
         {closing ? "WhatsApp +91 81096 69604" : "Ask on WhatsApp"}
       </a>
-      <a href={registerHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#F5EDDC] px-7 text-base font-semibold text-[#F5EDDC] hover:bg-[#F5EDDC]/10">
+      <a href="#register" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#F5EDDC] px-7 text-base font-semibold text-[#F5EDDC] hover:bg-[#F5EDDC]/10">
         Register now
       </a>
     </div>
@@ -210,7 +210,16 @@ export default function LifeWithoutMedicine() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[#3A2317]">Includes shared accommodation, all meals, every session and activity. Register first; the payment link is shared after registration.</p>
+          <p className="mt-4 text-[#3A2317]">Includes shared accommodation, all meals, every session and activity. Register below; the payment link is shared after registration.</p>
+        </div>
+      </section>
+
+      <section id="register" className="scroll-mt-24 bg-[#1F3D2E]">
+        <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A040]">Register</p>
+          <h2 className="mt-3 text-3xl font-semibold text-[#F5EDDC] sm:text-4xl">Book your seat.</h2>
+          <p className="mt-3 text-lg text-[#F5EDDC]/85">Fill this in and tap Register. WhatsApp opens with your details ready to send to us. We reply with the payment link and everything you need for your stay.</p>
+          <LifeWithoutMedicineForm />
         </div>
       </section>
 

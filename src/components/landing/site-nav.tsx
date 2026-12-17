@@ -1,7 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { leDisplay, leSans } from "@/components/landing/lands-end-fonts";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/events", label: "Events" },
+  { href: "/contact", label: "Contact" },
+];
 
 function MenuIcon({ open }: { open: boolean }) {
   if (open) {
@@ -18,7 +28,13 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-export function LandsEndHeader() {
+function isCurrent(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function SiteNav() {
+  const pathname = usePathname();
   const menuRef = useRef<HTMLDetailsElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -27,20 +43,30 @@ export function LandsEndHeader() {
     setMenuOpen(false);
   };
 
+  useEffect(() => {
+    closeMenu();
+  }, [pathname]);
+
+  if (pathname.startsWith("/admin")) return null;
+
   return (
-    <header className="sticky top-0 z-40 bg-forest text-cream shadow-sm">
+    <header className={`${leSans.className} sticky top-0 z-40 bg-forest text-cream shadow-sm`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <a href="#top" className="flex flex-col leading-none text-cream no-underline">
-          <span className="font-display text-2xl font-semibold sm:text-3xl">Land&apos;s End</span>
+        <Link href="/" className="flex flex-col leading-none text-cream no-underline">
+          <span className={`${leDisplay.className} text-2xl font-semibold sm:text-3xl`}>Land&apos;s End</span>
           <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">The Last Resort</span>
-        </a>
+        </Link>
         <nav aria-label="Main" className="hidden items-center gap-6 text-sm lg:flex">
-          <a href="#visit" className="text-cream no-underline hover:text-gold">Visit</a>
-          <a href="#experiences" className="text-cream no-underline hover:text-gold">Experiences</a>
-          <a href="#stay" className="text-cream no-underline hover:text-gold">Stay</a>
-          <a href="#schools" className="text-cream no-underline hover:text-gold">Schools</a>
-          <a href="#events" className="text-cream no-underline hover:text-gold">Events</a>
-          <a href="#contact" className="text-cream no-underline hover:text-gold">Contact</a>
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+              className={`no-underline hover:text-gold ${isCurrent(pathname, link.href) ? "text-gold" : "text-cream"}`}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/booking" className="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-4 text-sm font-semibold text-forest no-underline hover:bg-wheat sm:px-6">
@@ -55,12 +81,16 @@ export function LandsEndHeader() {
               <MenuIcon open={menuOpen} />
             </summary>
             <nav aria-label="Mobile" className="absolute right-0 top-14 flex w-56 flex-col rounded-xl bg-forest p-2 shadow-xl ring-1 ring-cream/15">
-              <a href="#visit" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Visit</a>
-              <a href="#experiences" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Experiences</a>
-              <a href="#stay" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Stay</a>
-              <a href="#schools" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Schools</a>
-              <a href="#events" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Events</a>
-              <a href="#contact" onClick={closeMenu} className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10">Contact</a>
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="rounded-lg px-4 py-3 text-cream no-underline hover:bg-cream/10"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </details>
         </div>

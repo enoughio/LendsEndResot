@@ -116,17 +116,17 @@ const ContactForm: React.FC = () => {
   /* Right Column - Contact Form */
   if (submitSuccess) {
     return (
-      <div className="space-y-4 rounded-xl border border-[#e4d7c3] bg-[#f6f1e6] p-6">
-        <h3 className="text-xl font-semibold text-[#3d6b4f]">
+      <div className="space-y-4 rounded-lg border border-forest/20 bg-sand p-6">
+        <h3 className="font-display text-2xl font-medium text-forest">
           Message sent successfully
         </h3>
-        <p className="text-[#3d6b4f]">
+        <p className="text-forest/85">
           Thanks for reaching out. We received your message and will contact you within 24 hours.
         </p>
         <button
           type="button"
           onClick={() => setSubmitSuccess(false)}
-          className="bg-[#3d6b4f] hover:bg-[#315a41] text-[#f6f1e6] font-semibold px-6 py-3 rounded-lg transition-colors"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-6 text-sm font-semibold text-cream transition-colors hover:bg-bark"
         >
           Send another message
         </button>
@@ -137,8 +137,8 @@ const ContactForm: React.FC = () => {
   return (
     <div>
       <div className="mb-5">
-        <h3 className="text-xl font-semibold text-gray-900">Send Us a Message</h3>
-        <p className="text-sm text-gray-600 mt-1">Share your requirement and we will get back to you soon.</p>
+        <h3 className="font-display text-3xl font-medium leading-tight text-forest">Send Us a Message</h3>
+        <p className="mt-1 text-sm text-forest/75">Share your requirement and we will get back to you soon.</p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Name, Email, Phone - Row */}
@@ -150,12 +150,12 @@ const ContactForm: React.FC = () => {
               placeholder="Your Name *"
               value={formData.name}
               onChange={handleChange}
-              className={`w-full px-4 py-3 bg-white border rounded-lg focus:outline-none focus:border-[#3d6b4f] focus:ring-2 focus:ring-[#e4d7c3] transition-all ${
-                errors.name ? "border-red-500" : "border-gray-300"
+              className={`w-full rounded-lg border bg-cream px-4 py-3 text-forest transition-all placeholder:text-forest/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 ${
+                errors.name ? "border-rust" : "border-forest/20"
               }`}
             />
             {errors.name && (
-              <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+              <p className="mt-1 text-sm text-rust">{errors.name}</p>
             )}
           </div>
           <div>
@@ -165,12 +165,12 @@ const ContactForm: React.FC = () => {
               placeholder="Your Email *"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full px-4 py-3 bg-white border rounded-lg focus:outline-none focus:border-[#3d6b4f] focus:ring-2 focus:ring-[#e4d7c3] transition-all ${
-                errors.email ? "border-red-500" : "border-gray-300"
+              className={`w-full rounded-lg border bg-cream px-4 py-3 text-forest transition-all placeholder:text-forest/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 ${
+                errors.email ? "border-rust" : "border-forest/20"
               }`}
             />
             {errors.email && (
-              <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+              <p className="mt-1 text-sm text-rust">{errors.email}</p>
             )}
           </div>
           <div>
@@ -180,12 +180,12 @@ const ContactForm: React.FC = () => {
               placeholder="Your Phone *"
               value={formData.phone}
               onChange={handleChange}
-              className={`w-full px-4 py-3 bg-white border rounded-lg focus:outline-none focus:border-[#3d6b4f] focus:ring-2 focus:ring-[#e4d7c3] transition-all ${
-                errors.phone ? "border-red-500" : "border-gray-300"
+              className={`w-full rounded-lg border bg-cream px-4 py-3 text-forest transition-all placeholder:text-forest/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 ${
+                errors.phone ? "border-rust" : "border-forest/20"
               }`}
             />
             {errors.phone && (
-              <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+              <p className="mt-1 text-sm text-rust">{errors.phone}</p>
             )}
           </div>
         </div>
@@ -198,12 +198,12 @@ const ContactForm: React.FC = () => {
             value={formData.message}
             onChange={handleChange}
             rows={7}
-            className={`w-full px-4 py-3 bg-white border rounded-lg focus:outline-none focus:border-[#3d6b4f] focus:ring-2 focus:ring-[#e4d7c3] transition-all resize-none ${
-              errors.message ? "border-red-500" : "border-gray-300"
+            className={`w-full resize-none rounded-lg border bg-cream px-4 py-3 text-forest transition-all placeholder:text-forest/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 ${
+              errors.message ? "border-rust" : "border-forest/20"
             }`}
           ></textarea>
           {errors.message && (
-            <p className="mt-1 text-sm text-red-600">{errors.message}</p>
+            <p className="mt-1 text-sm text-rust">{errors.message}</p>
           )}
         </div>
 
@@ -212,14 +212,14 @@ const ContactForm: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full md:w-auto bg-[#3d6b4f] hover:bg-[#315a41] text-[#f6f1e6] font-semibold px-10 py-3.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold px-10 text-sm font-semibold text-forest transition-colors hover:bg-wheat disabled:cursor-not-allowed disabled:opacity-50 md:w-auto"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </button>
         </div>
 
         {submitError && (
-          <div className="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+          <div className="rounded-lg border border-rust/40 bg-highlight px-4 py-3 text-rust">
             {submitError}
           </div>
         )}

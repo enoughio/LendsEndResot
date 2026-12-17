@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
 import {
@@ -60,18 +59,6 @@ export default function ExperienceBooking() {
 
   return (
     <div className={`${leSiteClassName} pb-32 lg:pb-0`}>
-      <header className="sticky top-0 z-40 bg-forest text-cream shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <Link href="/" className="flex flex-col leading-none text-cream no-underline">
-            <span className="font-display text-2xl font-semibold sm:text-3xl">Land&apos;s End</span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">The Last Resort</span>
-          </Link>
-          <Link href="/" className="inline-flex min-h-11 items-center text-sm text-cream">
-            Back to home
-          </Link>
-        </div>
-      </header>
-
       <section className="bg-bark text-cream">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Book an experience</p>

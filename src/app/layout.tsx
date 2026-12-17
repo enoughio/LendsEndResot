@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
-import NavBaR from "@/components/NavBaR";
+import { SiteNav } from "@/components/landing/site-nav";
 import StructuredData from "@/components/StructuredData";
 import ToastProvider from "@/components/ToastProvider";
 import { headers } from "next/headers";
@@ -107,7 +107,7 @@ export default function RootLayout({
       </head>
       <body className="relative">
         <Analytics />
-        <NavBaR />
+        <SiteNav />
         
         {children}
         <ToastProvider />

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { landsEndImage } from "@/lib/lands-end-image";
-import { LandsEndHeader } from "@/components/landing/lands-end-header";
 import { LandsEndHeroImage } from "@/components/landing/lands-end-hero-image";
 import { leSiteClassName } from "@/components/landing/lands-end-fonts";
+import { events } from "@/data/events";
+import { featuredEventHref, featuredEventWhen, pickFeaturedEvents } from "@/lib/featured-events";
 
 const HALF = "(min-width: 768px) 560px, 100vw";
 const QUARTER = "(min-width: 768px) 270px, 50vw";
@@ -27,11 +29,12 @@ function Photo({
   );
 }
 
-export default function LandsEndLanding() {
+export default async function LandsEndLanding() {
+  await connection();
+  const featured = pickFeaturedEvents(events);
+
   return (
     <div className={leSiteClassName}>
-      <LandsEndHeader />
-
       <section id="top" className="relative flex min-h-[75svh] items-end text-cream md:min-h-[680px]">
         <LandsEndHeroImage />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14261d]/85 via-[#14261d]/45 to-[#14261d]/20" />
@@ -68,28 +71,25 @@ export default function LandsEndLanding() {
       <section id="events" className="scroll-mt-20 bg-forest text-cream">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Coming up at Sumiran</p>
-          <h2 className="m-0 max-w-3xl font-display text-4xl font-medium leading-[1.08] md:text-5xl">December under a clear forest sky</h2>
+          <h2 className="m-0 max-w-3xl font-display text-4xl font-medium leading-[1.08] md:text-5xl">The next gatherings in the forest</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-7">
-            <article className="flex flex-col overflow-hidden rounded-lg bg-cream text-forest">
-              <Photo name="telescope" alt="A telescope set up on the lawn at dusk" frameClassName="aspect-video w-full" sizes={HALF} />
-              <div className="flex grow flex-col gap-2.5 p-6 sm:p-7">
-                <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-bark">13 to 14 December · Overnight</p>
-                <h3 className="m-0 font-display text-3xl font-medium leading-tight">Geminid Meteor Shower Night</h3>
-                <p className="m-0">Watch one of the year&apos;s richest meteor showers from a dark forest sky, with telescopes, a bonfire and a warm dinner. Check in 12 PM, check out 11 AM.</p>
-                <p className="mt-auto pt-2 text-sm"><strong>From ₹2,000 per person</strong>, including stay, meals and activities</p>
-                <Link href="/booking" className="mt-2 inline-flex min-h-12 items-center justify-center self-start rounded-full bg-forest px-6 text-sm font-medium text-cream no-underline">Reserve a place</Link>
-              </div>
-            </article>
-            <article className="flex flex-col overflow-hidden rounded-lg bg-cream text-forest">
-              <Photo name="bonfire" alt="Guests sharing a meal around a fire pit in the evening" frameClassName="aspect-video w-full" sizes={HALF} />
-              <div className="flex grow flex-col gap-2.5 p-6 sm:p-7">
-                <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-bark">Sundays · 13 December and 10 January</p>
-                <h3 className="m-0 font-display text-3xl font-medium leading-tight">The Forest Table</h3>
-                <p className="m-0">A one-day round table for business owners. Structured one-to-one conversations inside the forest, away from the noise of a city venue.</p>
-                <p className="mt-auto pt-2 text-sm"><strong>Fewer than 50 seats</strong> per edition</p>
-                <a href="https://wa.me/918871317382?text=The%20Forest%20Table" className="mt-2 inline-flex min-h-12 items-center justify-center self-start rounded-full bg-forest px-6 text-sm font-medium text-cream no-underline">Ask for a seat</a>
-              </div>
-            </article>
+            {featured.map((event) => {
+              const href = featuredEventHref(event);
+              return (
+                <article key={event.id} className="flex flex-col overflow-hidden rounded-lg bg-cream text-forest">
+                  <div className="relative aspect-video w-full overflow-hidden">
+                    <Image src={event.images[0] ?? landsEndImage("telescope")} alt={event.title} fill sizes={HALF} className="object-cover" />
+                  </div>
+                  <div className="flex grow flex-col gap-2.5 p-6 sm:p-7">
+                    <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-bark">{featuredEventWhen(event)}</p>
+                    <h3 className="m-0 font-display text-3xl font-medium leading-tight">{event.title}</h3>
+                    <p className="m-0">{event.shortDescription}</p>
+                    {event.price ? <p className="mt-auto pt-2 text-sm"><strong>{event.price}</strong></p> : <div className="mt-auto" />}
+                    <Link href={href} className="mt-2 inline-flex min-h-12 items-center justify-center self-start rounded-full bg-forest px-6 text-sm font-medium text-cream no-underline">View event</Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

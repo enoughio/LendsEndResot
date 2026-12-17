@@ -418,32 +418,32 @@ Participants will gain practical knowledge, attunement, and a deeper connection 
   slug: "life-without-medicine-retreat-2026",
   pdfUrl: "/pdfs/Life-Without-Medicine.pdf",
   customPagePath: "/life-without-medicine-retreat",
-  title: "Life Without Medicine Retreat",
+  title: "Life Without Medicine",
   shortDescription:
-    "A 4-day experiential health and wellness retreat focused on restoring balance through nature, movement, nutrition and rest.",
+    "A four-day stay-in retreat at Land's End, Sumiran Forest, on how air, food, sunlight, water, movement and rest shape everyday health.",
   description:
-    `Explore a natural and holistic approach to health at this immersive 4-day retreat in Sumiran Forest.
+    `Four days in a forest, guided by Dr. Ranjana Garg and Dr. Monika Gupta.
 
-Through guided sessions, organic food, nature immersion, movement and rest, participants will learn practical ways to build a sustainable, healthy lifestyle.
+Life Without Medicine is a stay-in retreat at Land's End, Sumiran Forest, near Bhopal. It is a way of living you can understand, follow and take home: clean air, mineral-rich water, sunlight, farm-fresh food, movement and rest.
 
-This retreat is designed for anyone seeking a deeper connection with their body, mind and the natural world.`,
+23–26 January 2027, over the Republic Day weekend. Fully residential, ages 15 to 90, from ₹23,000 per person including shared accommodation, all meals, every session and activity.`,
   images: [
-    "/events/life-without-medicine/WhatsApp%20Image%202026-09-17%20at%207.27.54%20PM.jpeg",
-    "/events/life-without-medicine/WhatsApp%20Image%202026-09-17%20at%207.34.18%20PM.jpeg",
-    "/events/life-without-medicine/WhatsApp%20Image%202026-09-17%20at%207.35.00%20PM.jpeg",
+    "/events/life-without-medicine/2027/hero.jpg",
+    "/events/life-without-medicine/2027/session.jpg",
+    "/events/life-without-medicine/2027/yoga.jpg",
+    "/events/life-without-medicine/2027/thali.jpg",
   ],
-  startDate: "2026-10-23",
-  endDate: "2026-10-26",
-  time: "4 Days / 3 Nights",
-  location: "Land's End - The Last Resort, Sumiran Forest, Near Bhopal",
-  price: "From INR 23,000 per person",
+  startDate: "2027-01-23",
+  endDate: "2027-01-26",
+  time: "3 nights, 4 days",
+  location: "Land's End, The Last Resort, Sumiran Forest, Near Bhopal",
+  price: "From ₹23,000 per person",
   registrationLink: "https://forms.gle/PGXA6w6dJYWZ6WX88",
-  contact: ["+91 8698283671", "+91 8770673594", "lifewithoutmedicine.sumiran@gmail.com"],
+  contact: ["+91 81096 69604"],
   includes: [
     "Shared accommodation",
-    "All meals and guided sessions",
-    "Nature walks and experiential activities",
-    "A fully residential forest immersion",
+    "All meals",
+    "Every session and activity",
   ],
 }, 
 

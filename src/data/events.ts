@@ -445,7 +445,23 @@ Life Without Medicine is a stay-in retreat at Land's End, Sumiran Forest, near B
     "All meals",
     "Every session and activity",
   ],
-}, 
+},
+
+{
+  id: "11",
+  slug: "geminid-meteor-shower-night-2026",
+  title: "Geminid Meteor Shower Night",
+  shortDescription:
+    "Watch one of the year's richest meteor showers from a dark forest sky, with telescopes, a bonfire and a warm dinner. Check in 12 PM, check out 11 AM.",
+  description:
+    "Watch one of the year's richest meteor showers from a dark forest sky, with telescopes, a bonfire and a warm dinner. Check in 12 PM, check out 11 AM.",
+  images: ["/gallery/stargazing.jpeg"],
+  startDate: "2026-12-13",
+  endDate: "2026-12-14",
+  time: "Overnight. Check in 12 PM, check out 11 AM.",
+  location: "Land's End — The Last Resort, Sumiran Forest, Near Bhopal",
+  price: "From ₹2,000 per person, including stay, meals and activities",
+},
 
 // {
 //   id: "9",
